@@ -1,0 +1,323 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0F1117;--paper:#F8F9FA;--accent:#16a34a;--accent2:#15803d;--yellow:#FACC15;--muted:#6B7280;--border:rgba(0,0,0,0.09);--card:#fff}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);font-size:15px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 36px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:99}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+.logo-icon{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.nav-wa{background:#25D366;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px}
+
+.hero{background:#fff;padding:64px 36px 56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-bottom:1px solid var(--border)}
+.hero-left{max-width:480px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#15803d;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:20px;border:1px solid #bbf7d0}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-family:'Syne',sans-serif;font-size:46px;font-weight:800;line-height:1.08;letter-spacing:-1.5px;color:var(--ink);margin-bottom:16px}
+h1 em{color:var(--accent);font-style:normal}
+.hero-sub{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:28px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-wa{background:#25D366;color:#fff;border:none;padding:13px 22px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:8px}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--ink);padding:12px 20px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif}
+.hero-card{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.hero-card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:4px}
+.service-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 14px}
+.pill-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.pill-text{font-size:13px;font-weight:500;color:var(--ink)}
+.pill-sub{font-size:11px;color:var(--muted)}
+
+.stats{display:flex;justify-content:space-around;padding:20px 36px;background:var(--accent);border-bottom:1px solid var(--border)}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,0.8);margin-top:2px}
+
+section{padding:56px 36px;max-width:1100px;margin:auto}
+.sec-top{margin-bottom:32px}
+.sec-eye{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:6px}
+h2{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;letter-spacing:-0.6px;margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:14px}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer}
+.svc-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,0.07)}
+.svc-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.svc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px}
+.svc-desc{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:14px}
+.svc-price{font-size:13px;font-weight:600;color:var(--accent)}
+.svc-wa{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;margin-top:8px;display:inline-flex;align-items:center;gap:5px}
+
+.phones-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.phone-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.phone-img{width:60px;height:80px;background:linear-gradient(135deg,#e5e7eb,#f9fafb);border-radius:10px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.phone-brand{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.4px}
+.phone-name{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px}
+.phone-price{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:10px}
+.phone-btn{background:var(--accent);color:#fff;border:none;padding:7px 0;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;width:100%}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
+.why-icon{font-size:24px;margin-bottom:10px}
+.why-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:5px}
+.why-desc{color:var(--muted);font-size:13px;line-height:1.6}
+
+.contact-section{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:56px 36px}
+.contact-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.contact-info{display:flex;flex-direction:column;gap:14px}
+.contact-row{display:flex;align-items:flex-start;gap:12px;background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:14px}
+.contact-row-icon{width:36px;height:36px;background:#f0fdf4;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.contact-row-text p{font-size:13px;font-weight:600;color:var(--ink)}
+.contact-row-text span{font-size:12px;color:var(--muted)}
+.map-placeholder{background:var(--paper);border:1px solid var(--border);border-radius:14px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.map-placeholder .map-icon{font-size:36px}
+.map-placeholder p{font-size:14px;font-weight:600;color:var(--ink)}
+.map-placeholder span{font-size:12px;color:var(--muted)}
+.map-btn{background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;margin-top:4px}
+
+.cta-strip{background:var(--accent);padding:48px 36px;text-align:center}
+.cta-strip h2{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#fff;margin-bottom:8px}
+.cta-strip p{color:rgba(255,255,255,0.85);font-size:15px;margin-bottom:28px}
+.cta-wa-btn{background:#fff;color:var(--accent);border:none;padding:14px 32px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:8px}
+
+footer{background:#fff;border-top:1px solid var(--border);padding:22px 36px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+footer strong{color:var(--ink);font-family:'Syne',sans-serif}
+</style>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">📱</div>
+    Mobi<span>Zone</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Phones</a></li>
+    <li><a href="#">Why Us</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-wa" onclick="wa('Hi, I visited your website and want to enquire about your services.')">💬 WhatsApp Us</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><div class="dot"></div> Open Now · Tirora, Nagpur</div>
+    <h1>Your Trusted <em>Mobile</em> Shop in Tirora</h1>
+    <p class="hero-sub">Phone repairs, accessories, and the latest mobiles — all under one roof. Fast service, honest prices, and real expertise since day one.</p>
+    <div class="hero-btns">
+      <button class="btn-wa" onclick="wa('Hi! I need a phone repair. Can you help?')">💬 Chat on WhatsApp</button>
+      <button class="btn-outline">View Services ↓</button>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-title">What we do</div>
+    <div class="service-pill">
+      <div class="pill-icon" style="background:#f0fdf4">🔧</div>
+      <div><div class="pill-text">Phone Repairs</div><div class="pill-sub">Screen, battery, charging port & more</div></div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-icon" style="background:#eff6ff">📱</div>
+      <div><div class="pill-text">New & Used Phones</div><div class="pill-sub">Samsung, Redmi, Realme & more</div></div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-icon" style="background:#fefce8">🎧</div>
+      <div><div class="pill-text">Accessories</div><div class="pill-sub">Covers, chargers, earphones, cables</div></div>
+    </div>
+    <div class="service-pill">
+      <div class="pill-icon" style="background:#fdf4ff">💳</div>
+      <div><div class="pill-text">UPI & Card Accepted</div><div class="pill-sub">Easy payments, no hassle</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-lbl">Happy Customers</div></div>
+  <div class="stat"><div class="stat-num">1 Hr</div><div class="stat-lbl">Avg Repair Time</div></div>
+  <div class="stat"><div class="stat-num">All Brands</div><div class="stat-lbl">We Repair</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Genuine Parts</div></div>
+</div>
+
+<section>
+  <div class="sec-top">
+    <div class="sec-eye">Repair Services</div>
+    <h2>What we fix</h2>
+    <p class="sec-sub">All repairs done with genuine parts. Most repairs finished same day.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#fef9c3">📺</div>
+      <div class="svc-title">Screen Replacement</div>
+      <p class="svc-desc">Cracked or broken display? We replace screens for all major brands with original quality glass.</p>
+      <div class="svc-price">Starting ₹499</div>
+      <button class="svc-wa" onclick="wa('Hi, I need a screen replacement. Can you share the price for my phone?')">💬 Ask on WhatsApp</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#f0fdf4">🔋</div>
+      <div class="svc-title">Battery Replacement</div>
+      <p class="svc-desc">Phone draining too fast? Get a genuine battery replacement and restore your phone's full life.</p>
+      <div class="svc-price">Starting ₹299</div>
+      <button class="svc-wa" onclick="wa('Hi, I need a battery replacement. Can you help?')">💬 Ask on WhatsApp</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#eff6ff">⚡</div>
+      <div class="svc-title">Charging Port Repair</div>
+      <p class="svc-desc">Phone not charging properly? We clean, repair, or replace charging ports quickly.</p>
+      <div class="svc-price">Starting ₹199</div>
+      <button class="svc-wa" onclick="wa('Hi, my phone is not charging properly. Can you fix it?')">💬 Ask on WhatsApp</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#fdf4ff">📷</div>
+      <div class="svc-title">Camera Repair</div>
+      <p class="svc-desc">Blurry or broken camera? We fix front and rear cameras so you never miss a moment.</p>
+      <div class="svc-price">Starting ₹399</div>
+      <button class="svc-wa" onclick="wa('Hi, my phone camera is not working. Can you fix it?')">💬 Ask on WhatsApp</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#fff7ed">🔊</div>
+      <div class="svc-title">Speaker / Mic Repair</div>
+      <p class="svc-desc">No sound or mic issues? We diagnose and fix speaker and microphone problems.</p>
+      <div class="svc-price">Starting ₹249</div>
+      <button class="svc-wa" onclick="wa('Hi, my phone speaker/mic is not working. Can you check it?')">💬 Ask on WhatsApp</button>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#f0fdf4">💧</div>
+      <div class="svc-title">Water Damage Repair</div>
+      <p class="svc-desc">Dropped your phone in water? Bring it in immediately — quick action saves phones.</p>
+      <div class="svc-price">Starting ₹599</div>
+      <button class="svc-wa" onclick="wa('Hi, my phone fell in water. Can you help fix it?')">💬 Ask on WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;max-width:100%;padding:56px 36px;border-top:1px solid var(--border)">
+  <div style="max-width:1100px;margin:auto">
+    <div class="sec-top">
+      <div class="sec-eye">Featured Phones</div>
+      <h2>Latest mobiles in stock</h2>
+      <p class="sec-sub">New arrivals updated regularly. WhatsApp us for full stock and EMI options.</p>
+    </div>
+    <div class="phones-grid">
+      <div class="phone-card">
+        <div class="phone-img">📱</div>
+        <div class="phone-brand">Samsung</div>
+        <div class="phone-name">Galaxy A55</div>
+        <div class="phone-price">₹34,999</div>
+        <button class="phone-btn" onclick="wa('Hi, I am interested in Samsung Galaxy A55. Is it available?')">Enquire</button>
+      </div>
+      <div class="phone-card">
+        <div class="phone-img">📱</div>
+        <div class="phone-brand">Redmi</div>
+        <div class="phone-name">Note 13 Pro</div>
+        <div class="phone-price">₹24,999</div>
+        <button class="phone-btn" onclick="wa('Hi, I am interested in Redmi Note 13 Pro. Is it available?')">Enquire</button>
+      </div>
+      <div class="phone-card">
+        <div class="phone-img">📱</div>
+        <div class="phone-brand">Realme</div>
+        <div class="phone-name">12 Pro+</div>
+        <div class="phone-price">₹29,999</div>
+        <button class="phone-btn" onclick="wa('Hi, I am interested in Realme 12 Pro+. Is it available?')">Enquire</button>
+      </div>
+      <div class="phone-card">
+        <div class="phone-img">📱</div>
+        <div class="phone-brand">Vivo</div>
+        <div class="phone-name">V30e</div>
+        <div class="phone-price">₹26,999</div>
+        <button class="phone-btn" onclick="wa('Hi, I am interested in Vivo V30e. Is it available?')">Enquire</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-top">
+    <div class="sec-eye">Why Choose Us</div>
+    <h2>Why Tirora trusts MobiZone</h2>
+    <p class="sec-sub">We're your local shop — not a big chain. That means honest service, every time.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Fast Repairs</div>
+      <p class="why-desc">Most repairs done within 1 hour. No waiting days for your phone to come back.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <div class="why-title">Genuine Parts</div>
+      <p class="why-desc">We only use quality parts. No cheap duplicates that fail within weeks.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Fair Pricing</div>
+      <p class="why-desc">No hidden charges. We tell you the price before we start any repair.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <div class="why-title">Local & Trusted</div>
+      <p class="why-desc">Serving Tirora families for years. Your neighbours already trust us.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">Repair Warranty</div>
+      <p class="why-desc">All repairs come with a service warranty. If it fails, we fix it again.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💳</div>
+      <div class="why-title">Easy Payments</div>
+      <p class="why-desc">Cash, UPI, GPay, PhonePe — we accept all payment methods.</p>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <div class="sec-eye">Contact & Location</div>
+      <h2 style="margin-bottom:6px">Find us in Tirora</h2>
+      <p class="sec-sub" style="margin-bottom:20px">Near Old Bus Stop, Tirora, Nagpur District</p>
+      <div class="contact-info">
+        <div class="contact-row">
+          <div class="contact-row-icon">📍</div>
+          <div class="contact-row-text"><p>Address</p><span>Near Old Bus Stop, Tirora, Nagpur</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📞</div>
+          <div class="contact-row-text"><p>Phone / WhatsApp</p><span>+91 XXXXX XXXXX</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🕐</div>
+          <div class="contact-row-text"><p>Shop Hours</p><span>Mon–Sat: 10:00 AM – 8:00 PM · Sun: 11:00 AM – 5:00 PM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-icon">🗺️</div>
+      <p>MobiZone — Tirora</p>
+      <span>Near Old Bus Stop, Tirora</span>
+      <button class="map-btn" onclick="openLink('https://maps.google.com/?q=Tirora,Nagpur')">Open in Google Maps</button>
+    </div>
+  </div>
+</div>
+
+<div class="cta-strip">
+  <h2>Need help with your phone?</h2>
+  <p>Don't wait — WhatsApp us right now and get a free diagnosis estimate.</p>
+  <button class="cta-wa-btn" onclick="wa('Hi! I need help with my phone. Can you assist?')">💬 Chat on WhatsApp Now</button>
+</div>
+
+<footer>
+  <div><strong>MobiZone</strong> · Near Old Bus Stop, Tirora</div>
+  <div>Open Mon–Sat 10AM–8PM</div>
+  <div>Made with ❤️ in Tirora</div>
+</footer>
+
+<script>
+function wa(msg){
+  const num = '919999999999';
+  const url = 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+  if(typeof openLink === 'function') openLink(url);
+  else window.open(url,'_blank');
+}
+</script>
